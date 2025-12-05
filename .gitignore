@@ -1,0 +1,13 @@
+# Build files
+build/
+dist/
+*.spec
+*.pyc
+__pycache__/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
