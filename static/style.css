@@ -1,0 +1,615 @@
+/* ========== CSS Reset & Base Styles ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #22c55e;
+    --danger-color: #ef4444;
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-light: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    /* Safe area for notched phones */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+    height: 100%;
+    height: -webkit-fill-available;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px;
+    padding-top: calc(10px + var(--safe-top));
+    padding-bottom: calc(10px + var(--safe-bottom));
+}
+
+/* ========== Header ========== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fbbf24;
+    animation: pulse 1.5s infinite;
+}
+
+.connection-status.connected .status-dot {
+    background: var(--secondary-color);
+    animation: none;
+}
+
+.connection-status.disconnected .status-dot {
+    background: var(--danger-color);
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ========== Tabs ========== */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: fit-content;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.tab-btn:active {
+    transform: scale(0.95);
+}
+
+/* ========== Tab Content ========== */
+.tab-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tab-panel {
+    display: none;
+    height: 100%;
+}
+
+.tab-panel.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== Touchpad Tab ========== */
+.touchpad-container {
+    flex: 1;
+    min-height: 200px;
+    margin-bottom: 10px;
+}
+
+.touchpad {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    background: linear-gradient(145deg, var(--surface), var(--surface-light));
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface-light);
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.touchpad:active {
+    border-color: var(--primary-color);
+}
+
+.touchpad-hint {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.mouse-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mouse-btn {
+    flex: 1;
+    padding: 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.mouse-btn:active {
+    transform: scale(0.95);
+}
+
+.left-click {
+    background: var(--primary-color);
+    color: white;
+}
+
+.left-click:active {
+    background: var(--primary-dark);
+}
+
+.middle-click {
+    background: var(--surface-light);
+    color: var(--text-primary);
+    flex: 0.3;
+}
+
+.right-click {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 2px solid var(--surface-light);
+}
+
+.right-click:active {
+    background: var(--surface-light);
+}
+
+.scroll-container {
+    margin-bottom: 10px;
+}
+
+.scroll-area {
+    width: 100%;
+    height: 60px;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface-light);
+    touch-action: none;
+}
+
+.scroll-area:active {
+    border-color: var(--primary-color);
+}
+
+.scroll-hint {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.sensitivity-control {
+    padding: 10px;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+}
+
+.sensitivity-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.sensitivity-control input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-light);
+    appearance: none;
+    outline: none;
+}
+
+.sensitivity-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+}
+
+/* ========== Keyboard Tab ========== */
+.text-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px;
+    padding-right: 50px;
+    background: var(--surface);
+    border: 2px solid var(--surface-light);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.input-wrapper input.pending {
+    border-color: #fbbf24;
+}
+
+.input-wrapper input.sent {
+    border-color: var(--secondary-color);
+}
+
+.typing-indicator {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    gap: 3px;
+}
+
+.typing-indicator.active {
+    display: flex;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #fbbf24;
+    border-radius: 50%;
+    animation: typingBounce 1s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-4px); }
+}
+
+.input-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    min-height: 18px;
+    padding-left: 4px;
+}
+
+.input-status.success {
+    color: var(--secondary-color);
+}
+
+.text-input-container input {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 2px solid var(--surface-light);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.text-input-container input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.send-btn {
+    padding: 12px 20px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.send-btn:active {
+    background: var(--primary-dark);
+}
+
+.clear-btn {
+    padding: 12px 16px;
+    background: var(--surface-light);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.clear-btn:active {
+    background: var(--danger-color);
+    color: white;
+}
+
+.virtual-keyboard {
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+    justify-content: center;
+}
+
+.key {
+    min-width: 32px;
+    height: 45px;
+    padding: 8px;
+    background: var(--surface-light);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.key:active {
+    background: var(--primary-color);
+    transform: scale(0.95);
+}
+
+.key.wide {
+    min-width: 50px;
+}
+
+.key.spacebar {
+    flex: 1;
+    min-width: 120px;
+}
+
+.key.modifier-active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.arrow-keys {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.arrow-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.arrow-key {
+    width: 50px;
+    height: 45px;
+    background: var(--surface);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.arrow-key:active {
+    background: var(--primary-color);
+}
+
+.special-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.special-key {
+    padding: 10px 16px;
+    background: var(--surface);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.special-key:active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* ========== Media Tab ========== */
+#media {
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.media-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.media-btn {
+    width: 70px;
+    height: 70px;
+    background: var(--surface);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.media-btn:active {
+    transform: scale(0.9);
+    background: var(--primary-color);
+}
+
+.media-btn.large {
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+}
+
+.volume-controls {
+    display: flex;
+    gap: 15px;
+}
+
+/* ========== Shortcuts Tab ========== */
+.shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.shortcut-btn {
+    padding: 18px 12px;
+    background: var(--surface);
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.shortcut-btn:active {
+    background: var(--primary-color);
+    transform: scale(0.95);
+}
+
+/* ========== Responsive Adjustments ========== */
+@media (min-width: 500px) {
+    .shortcuts-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-height: 600px) {
+    .touchpad-container {
+        min-height: 150px;
+    }
+    
+    .mouse-btn {
+        padding: 15px;
+    }
+}
+
+/* ========== Scrollbar Styling ========== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-light);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
